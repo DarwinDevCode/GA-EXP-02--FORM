@@ -1,0 +1,54 @@
+% =====================================================================
+%  PDF de UNA página para subir al SGA (carátula + URL del repositorio)
+%  Compilar desde esta carpeta:  latexmk -pdf caratula_sga.tex
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azul}{RGB}{31,78,121}
+\pagestyle{empty}
+
+\begin{document}
+\begin{center}
+  {\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+  \vspace{0.3em}
+  {\large Carrera de Software\par}
+
+  \vspace{2.5cm}
+  {\color{azul}\rule{0.85\linewidth}{1pt}\par}
+  \vspace{0.5cm}
+  {\LARGE\bfseries\color{azul} GA-EXP-02 -- FORM\par}
+  \vspace{0.3cm}
+  {\Large\bfseries Coevaluación de la exposición del Primer Corte\par}
+  \vspace{0.5cm}
+  {\color{azul}\rule{0.85\linewidth}{1pt}\par}
+
+  \vspace{2.3cm}
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{>{\bfseries}r l}
+    Asignatura: & Aplicaciones Distribuidas (ISR-701)\\
+    Docente: & Prof. Gleiston C. Guerrero-Ulloa, PhD\\
+    Estudiante: & Sánchez Vera Darwin Joel\\
+    Equipo: & Grupo 5 -- LSZ\\
+    Equipos evaluados: & Grupos 1, 2, 3 y 4\\
+  \end{tabular}
+
+  \vspace{2.3cm}
+  {\large\bfseries Repositorio público\par}
+  \vspace{0.4cm}
+  % URL en una sola línea (\mbox impide cualquier corte)
+  \mbox{\large\href{https://github.com/DarwinDevCode/GA-EXP-02--FORM}{\nolinkurl{https://github.com/DarwinDevCode/GA-EXP-02--FORM}}}
+
+  \vfill
+  {\large Quevedo, \today\par}
+\end{center}
+\end{document}
