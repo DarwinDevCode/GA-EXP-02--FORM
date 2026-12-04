@@ -1,0 +1,13 @@
+# Archivos auxiliares de LaTeX (los PDF compilados SÍ se versionan)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.xdv
