@@ -1,0 +1,502 @@
+% =====================================================================
+%  GA-EXP-02 -- FORM: Coevaluación de la exposición del Primer Corte
+%  Aplicaciones Distribuidas (ISR-701) -- UTEQ
+%  Compilar desde esta carpeta:  latexmk -pdf informe.tex
+%                         o bien: pdflatex informe.tex  (dos veces)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage[a4paper,top=2.3cm,bottom=2.3cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{array,tabularx,booktabs}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage{needspace}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../hojas_campo/}}
+
+% ---------- Estilo ---------------------------------------------------
+\definecolor{azul}{RGB}{31,78,121}
+\definecolor{gris}{RGB}{90,90,90}
+\definecolor{fondo}{RGB}{235,241,247}
+\titleformat{\section}{\Needspace{12\baselineskip}\Large\bfseries\color{azul}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{azul}}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.25}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{gris}UTEQ · Aplicaciones Distribuidas (ISR-701)}
+\fancyhead[R]{\small\color{gris}GA-EXP-02 · Coevaluación de exposiciones}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Macros ----------------------------------------------------
+% Bloque de dimensión: {código}{nombre}{nivel}{evidencia}{justificación}
+\newcommand{\dimension}[5]{%
+  \par\smallskip\Needspace{7\baselineskip}\noindent
+  \colorbox{fondo}{\parbox{\dimexpr\linewidth-2\fboxsep-0.5pt}{%
+    \textbf{#1. #2}\hfill Nivel: \textbf{#3}}}\par\nopagebreak
+  \begin{description}[leftmargin=2.2em,labelindent=0.6em,font=\normalfont\bfseries,itemsep=1pt]
+    \item[Evidencia:] #4
+    \item[Justificación:] #5
+  \end{description}}
+
+% Tabla de identificación: {equipo}{tema}{fecha}{inicio}{fin}{duración}{T}{archivo}
+\newcommand{\identificacion}[8]{%
+  \begin{tabular}{@{}>{\bfseries\raggedright}p{3.4cm} p{4.0cm} >{\bfseries\raggedright}p{4.0cm} p{3.4cm}@{}}
+    \toprule
+    Equipo evaluado & #1 & Fecha & #3\\
+    Tema & \multicolumn{3}{p{12.2cm}@{}}{#2}\\
+    Inicio & #4 & Fin & #5\\
+    Duración & #6 min & Tiempo asignado ($T$) & #7 min\\
+    Hoja de campo & \multicolumn{3}{p{12.2cm}@{}}{\texttt{#8}}\\
+    \bottomrule
+  \end{tabular}}
+
+% Tabla de niveles: {n1 & ... & n6}{nota}
+\newcommand{\niveles}[2]{%
+  \begin{center}
+  \begin{tabular}{@{}l*{6}{c}c@{}}
+    \toprule
+     & D1 & D2 & D3 & D4 & D5 & D6 & Nota sugerida\\
+    \midrule
+    Peso & 10 & 20 & 15 & 20 & 25 & 10 & \\
+    \rowcolor{fondo}\textbf{Nivel} & #1 & \textbf{#2}\\
+    \bottomrule
+  \end{tabular}
+  \end{center}}
+
+\begin{document}
+
+% =====================================================================
+%  PORTADA
+% =====================================================================
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  {\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO\par}
+  \vspace{0.3em}
+  {\large Carrera de Software\par}
+  \vspace{2.2cm}
+  {\color{azul}\rule{0.8\linewidth}{1pt}\par}
+  \vspace{0.6cm}
+  {\Huge\bfseries\color{azul} Coevaluación de las exposiciones\\[0.2em] del Primer Corte\par}
+  \vspace{0.5cm}
+  {\Large GA-EXP-02 -- FORM\par}
+  \vspace{0.6cm}
+  {\color{azul}\rule{0.8\linewidth}{1pt}\par}
+  \vspace{2.2cm}
+  \begin{tabular}{>{\bfseries}r l}
+    Asignatura: & Aplicaciones Distribuidas (ISR-701)\\
+    Docente: & Prof. Gleiston C. Guerrero-Ulloa, PhD\\[0.8em]
+    Estudiante: & Darwin Joel Sánchez Vera\\
+    Equipo: & Grupo 5 -- LSZ\\
+    Integrantes: & Muñoz Vera Melanie Michelle\\
+                 & Quintero Rico Luis David\\
+                 & Sánchez Vera Darwin Joel\\[0.8em]
+    Equipos evaluados: & Grupos 1, 2, 3 y 4\\
+    Repositorio: & \url{https://github.com/DarwinDevCode/GA-EXP-02--FORM}\\
+  \end{tabular}
+  \vfill
+  {\large Quevedo, \today\par}
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Introducción}
+% =====================================================================
+En este informe presento mi coevaluación de las exposiciones de los grupos
+1, 2, 3 y 4. No evalúo al Grupo 5 porque es mi equipo.
+
+Durante cada exposición llené una hoja de campo con lo que observé y con el
+nivel de cada dimensión. Las fotos de esas hojas están en la carpeta
+\texttt{hojas\_campo/} y en el Anexo~\ref{sec:anexo}.
+
+% =====================================================================
+\section{Criterios de evaluación}
+% =====================================================================
+Evalué cada exposición en seis dimensiones, con niveles de 0 a 4:
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+  \toprule
+  \textbf{Dimensión} & \textbf{Peso} & \textbf{Qué se evalúa}\\
+  \midrule
+  D1. Cumplimiento de la guía & 10 & Conceptos clave, demostración en vivo, comparación y recomendación.\\
+  D2. Fundamentación conceptual & 20 & Precisión técnica según fuentes oficiales.\\
+  D3. Desarrollo técnico & 15 & Demostración en vivo, procesos distintos, caso de fallo y comparación.\\
+  D4. Análisis y recomendación & 20 & Cuándo usar y cuándo no, limitaciones y casos concretos.\\
+  D5. Comunicación & 25 & (a) sin leer, (b) tiempo $T\pm2$, (c) respuesta precisa, (d) diapositivas legibles, (e) todos exponen.\\
+  D6. Fuentes & 10 & Fuentes visibles, confiables, primarias o indexadas, en formato IEEE.\\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+La nota sugerida se calcula así:
+\[
+  \text{Nota} = \frac{10\,D_1 + 20\,D_2 + 15\,D_3 + 20\,D_4 + 25\,D_5 + 10\,D_6}{4}\times 0{,}1
+\]
+Redondeo el resultado a un decimal: por ejemplo, $8{,}125 \approx 8{,}1$ y
+$8{,}75 \approx 8{,}8$. Es una nota sugerida para el docente, no una
+calificación final.
+
+\subsection*{Resumen}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l c c c@{}}
+  \toprule
+  \textbf{Equipo} & \textbf{Tema} & \textbf{Fecha} & \textbf{Duración} & \textbf{Nota}\\
+  \midrule
+  Grupo 1 -- BMRZ & T6 Servicios SOAP/REST & 26/11/2026 & 18 min & \textbf{8,1}\\
+  Grupo 2 -- LPQZ & T2 gRPC & 26/11/2026 & 27 min & \textbf{4,4}\\
+  Grupo 3 -- BCM  & T4 Sockets TCP/UDP y WebSockets & 26/11/2026 & 28 min & \textbf{7,4}\\
+  Grupo 4 -- CMM  & Computación en la nube & 03/12/2026 & 44 min & \textbf{8,8}\\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+% =====================================================================
+\bigskip
+\section{Equipo 1: Grupo 1 -- BMRZ}
+% =====================================================================
+\subsection{Identificación}
+\identificacion{Grupo 1 -- BMRZ}{T6: Servicios y microservicios SOAP/REST}{26/11/2026}{12:52}{13:10}{18}{15}{equipo\_01.jpg}
+
+\subsection{Evaluación por dimensiones}
+\niveles{3 & 4 & 2 & 4 & 3 & 3}{8,1}
+
+\dimension{D1}{Cumplimiento de la guía}{3}
+{Cubrieron los conceptos, la comparación y la recomendación, pero no hubo
+demostración en vivo.}
+{Faltó una de las cuatro partes de la guía.}
+
+\dimension{D2}{Fundamentación conceptual}{4}
+{Explicaron SOAP (sobre con Envelope, Header, Body y Fault; contrato WSDL) y
+REST (recursos con URI, verbos HTTP, sin estado), además de la idempotencia
+de GET, PUT y DELETE. No cometieron errores. Solo faltó mencionar HATEOAS
+dentro de las restricciones de REST.}
+{Los conceptos fueron correctos. La omisión de HATEOAS~\cite{fielding} fue
+menor y no la considero suficiente para bajar el nivel.}
+
+\dimension{D3}{Desarrollo técnico}{2}
+{En lugar de una demostración en vivo, mostraron una captura de terminal con
+la misma consulta por REST (GET) y por SOAP (POST).}
+{No ejecutaron nada en vivo ni mostraron un caso de fallo. Sí compararon las
+dos alternativas con mediciones propias (ver D4).}
+
+\dimension{D4}{Análisis y recomendación}{4}
+{Presentaron una tabla SOAP vs REST y una medición propia: respuesta de 252 B
+vs 703 B, promedio de 2,99 vs 3,78 ms y p95 de 5,63 vs 6,21 ms. Recomendaron
+REST para el polling desde Angular y SOAP cuando otro sistema exige WSDL.}
+{La recomendación indica en qué caso conviene cada tecnología y se apoya en
+datos medidos por el equipo.}
+
+\dimension{D5}{Comunicación}{3}
+{Las diapositivas fueron legibles (d) y todos expusieron (e). No cumplieron
+(a) exponer sin leer ni (b) el tiempo: duraron 18 min de 15 asignados. No hubo
+preguntas, así que (c) no aplicó.}
+{Cumplieron 2 de 5 criterios, pero se pasaron solo 3 min. Por eso les di un
+nivel más que a los grupos 2 y 3.}
+
+\dimension{D6}{Fuentes}{3}
+{Usaron citas numeradas [n] en casi todas las diapositivas y un repositorio con
+la evidencia de sus mediciones.}
+{Usaron el formato numerado de IEEE, pero las citas no estuvieron en todas
+las diapositivas.}
+
+\subsection{Nota sugerida}
+\begin{align*}
+  \text{Nota} &= \frac{10(3) + 20(4) + 15(2) + 20(4) + 25(3) + 10(3)}{4}\times 0{,}1
+               = \frac{30 + 80 + 30 + 80 + 75 + 30}{4}\times 0{,}1\\
+              &= \frac{325}{4}\times 0{,}1 = 81{,}25 \times 0{,}1 = 8{,}125 \approx \mathbf{8{,}1}
+\end{align*}
+
+\subsection{Retroalimentación}
+\textbf{Fortaleza.} Midieron REST y SOAP por su cuenta y usaron esos datos para
+decidir cuándo usar cada uno.
+
+\textbf{Mejora.} Ejecutar la consulta en vivo y apagar el servidor para
+mostrar qué pasa ante un fallo, en vez de usar una captura.
+
+% =====================================================================
+\bigskip
+\section{Equipo 2: Grupo 2 -- LPQZ}
+% =====================================================================
+\subsection{Identificación}
+\identificacion{Grupo 2 -- LPQZ}{T2: gRPC}{26/11/2026}{13:10}{13:37}{27}{15}{equipo\_02.jpg}
+
+\subsection{Evaluación por dimensiones}
+\niveles{1 & 2 & 1 & 2 & 2 & 2}{4,4}
+
+\dimension{D1}{Cumplimiento de la guía}{1}
+{Se desviaron del tema: profundizaron en Netflix en general sin conectarlo con
+RPC ni RMI. No hubo demostración.}
+{Solo cubrieron una parte de los conceptos (ver D2), y parte de la exposición
+se alejó del tema.}
+
+\dimension{D2}{Fundamentación conceptual}{2}
+{Explicaron gRPC: contrato con Protocol Buffers, stub, transporte HTTP/2 y
+llamada unaria. No explicaron RMI ni RPC clásico.}
+{Lo que dijeron de gRPC es correcto~\cite{grpcintro,grpcconcepts,grpcfaq},
+pero la explicación quedó incompleta.}
+
+\dimension{D3}{Desarrollo técnico}{1}
+{No hubo demostración. Solo mostraron un diagrama de la arquitectura de
+Netflix.}
+{No ejecutaron nada ni mostraron un caso de fallo.}
+
+\dimension{D4}{Análisis y recomendación}{2}
+{Midieron gRPC con 233,84 ms usando datos planos y REST 5 con 201,39 ms usando
+datos anidados. La tabla de Netflix vs YouTube fue descriptiva.}
+{Hubo cifras, pero con datos distintos, así que no se pueden comparar
+directamente. La tabla describe los casos, pero no llega a una recomendación.}
+
+\dimension{D5}{Comunicación}{2}
+{Las diapositivas fueron legibles (d) y todos expusieron (e). No cumplieron
+(a) exponer sin leer ni (b) el tiempo: duraron 27 min de 15 asignados. No hubo
+turno de preguntas, así que (c) no aplicó.}
+{Cumplieron 2 de 5 criterios y se pasaron 12 min.}
+
+\dimension{D6}{Fuentes}{2}
+{Pusieron las fuentes al pie de cada diapositiva.}
+{Las fuentes estuvieron visibles, pero eso es solo uno de los aspectos de
+esta dimensión.}
+
+\subsection{Nota sugerida}
+\begin{align*}
+  \text{Nota} &= \frac{10(1) + 20(2) + 15(1) + 20(2) + 25(2) + 10(2)}{4}\times 0{,}1
+               = \frac{10 + 40 + 15 + 40 + 50 + 20}{4}\times 0{,}1\\
+              &= \frac{175}{4}\times 0{,}1 = 43{,}75 \times 0{,}1 = 4{,}375 \approx \mathbf{4{,}4}
+\end{align*}
+
+\subsection{Retroalimentación}
+\textbf{Fortaleza.} Usaron un caso real: la Play API de Netflix, que descarta
+las precargas.
+
+\textbf{Mejora.} Centrarse en RPC, gRPC y RMI, y medir gRPC y REST con los
+mismos datos para que la comparación sea válida.
+
+% =====================================================================
+\bigskip
+\section{Equipo 3: Grupo 3 -- BCM}
+% =====================================================================
+\subsection{Identificación}
+\identificacion{Grupo 3 -- BCM}{T4: Sockets TCP/UDP y WebSockets}{26/11/2026}{13:54}{14:22}{28}{15}{equipo\_03.jpg}
+
+\subsection{Evaluación por dimensiones}
+\niveles{3 & 4 & 3 & 3 & 2 & 3}{7,4}
+
+\dimension{D1}{Cumplimiento de la guía}{3}
+{Cubrieron los conceptos, la comparación y una demostración en vivo de
+WebSocket. Del ejemplo de UDP en Python mostraron el código en la diapositiva,
+pero no lo ejecutaron.}
+{La parte práctica quedó incompleta porque faltó ejecutar UDP.}
+
+\dimension{D2}{Fundamentación conceptual}{4}
+{Explicaron el handshake de 3 pasos de TCP y la entrega ordenada con ACK; UDP
+sin conexión ni reenvío y con cabecera de 8 bytes; la apertura de WebSocket
+con un GET y Upgrade; y la comparación entre polling, long polling y
+WebSocket. No cometieron errores. Solo faltó explicar que TCP no conserva los
+límites de los mensajes y las tramas de control de WebSocket.}
+{Lo explicado coincide con los RFC~\cite{rfc768,rfc6455}. No afirmaron que
+TCP conserve los límites de los mensajes~\cite{rfc9293}; solo no lo
+mencionaron, así que no lo cuento como error.}
+
+\dimension{D3}{Desarrollo técnico}{3}
+{Hicieron la demostración de WebSocket en vivo en su app de titulación.
+Mostraron la sesión expirada, el error Unauthorized y la desconexión, y luego
+recuperaron la sesión.}
+{Mostraron un caso de fallo real y cómo se recupera. Faltó la ejecución de
+UDP.}
+
+\dimension{D4}{Análisis y recomendación}{3}
+{Compararon polling, long polling y WebSocket por bytes: cabeceras HTTP de
+184,9 B en la petición y 403,1 B en la respuesta.}
+{La comparación usa un dato medible y se aplica a su propia app. Faltó
+explicar cuándo no conviene usar WebSocket.}
+
+\dimension{D5}{Comunicación}{2}
+{Las diapositivas fueron legibles (d) y todos expusieron (e). No cumplieron
+(a) exponer sin leer ni (b) el tiempo: duraron 28 min de 15 asignados. No hubo
+turno de preguntas, así que (c) no aplicó.}
+{Cumplieron 2 de 5 criterios y se pasaron 13 min.}
+
+\dimension{D6}{Fuentes}{3}
+{Pusieron citas con sección y página en casi todas las diapositivas.}
+{Las citas fueron precisas, pero no estuvieron en todas las diapositivas.}
+
+\subsection{Nota sugerida}
+\begin{align*}
+  \text{Nota} &= \frac{10(3) + 20(4) + 15(3) + 20(3) + 25(2) + 10(3)}{4}\times 0{,}1
+               = \frac{30 + 80 + 45 + 60 + 50 + 30}{4}\times 0{,}1\\
+              &= \frac{295}{4}\times 0{,}1 = 73{,}75 \times 0{,}1 = 7{,}375 \approx \mathbf{7{,}4}
+\end{align*}
+
+\subsection{Retroalimentación}
+\textbf{Fortaleza.} Llevaron WebSocket a su propia app de titulación, y eso dejó
+claro para qué sirve.
+
+\textbf{Mejora.} Ejecutar \texttt{udp\_demo.py} en vivo y provocar la pérdida
+de un datagrama.
+
+% =====================================================================
+\bigskip
+\section{Equipo 4: Grupo 4 -- CMM}
+% =====================================================================
+\subsection{Identificación}
+\identificacion{Grupo 4 -- CMM}{Computación en la nube (\emph{Cloud Computing}), con Spotify como caso de referencia}{03/12/2026}{12:38}{13:22}{44}{15}{equipo\_04.jpg}
+
+\subsection{Evaluación por dimensiones}
+\niveles{3 & 4 & 3 & 4 & 3 & 4}{8,8}
+
+\dimension{D1}{Cumplimiento de la guía}{3}
+{Cubrieron los conceptos, la demostración en vivo y la comparación entre
+Spotify y SoundCloud, pero presentaron la demostración y el análisis de
+Spotify por separado.}
+{Cumplieron todas las partes de la guía, pero no las relacionaron entre sí.}
+
+\dimension{D2}{Fundamentación conceptual}{4}
+{Explicaron IaaS, PaaS y SaaS; las transparencias de acceso, ubicación,
+replicación y fallos; CAP y PACELC, comparando sistemas CP y AP; y los niveles
+de consistencia ONE, QUORUM y LOCAL\_ONE. No cometieron errores.}
+{Los conceptos fueron correctos.}
+
+\dimension{D3}{Desarrollo técnico}{3}
+{Hicieron una demostración en vivo con el módulo de inscripciones de su PFC:
+inscribieron a un participante, simularon una falla apagando una réplica y
+escalaron las réplicas mediante la API REST.}
+{Mostraron un caso de fallo y el escalado en vivo, pero no dejaron claro en
+cuántos procesos o equipos se ejecutaba.}
+
+\dimension{D4}{Análisis y recomendación}{4}
+{Compararon Spotify y SoundCloud con criterios medibles: latencia ($<5$~ms en
+p95 vs $250 \rightarrow 40$~ms en p99) y disponibilidad
+del 99,95~\%. Reconocieron los límites de la comparación.}
+{El análisis usa cifras concretas sobre casos reales y reconoce sus límites.}
+
+\dimension{D5}{Comunicación}{3}
+{Expusieron sin leer (a), las diapositivas fueron legibles (d) y todos
+expusieron (e). No cumplieron (b) el tiempo: duraron 44 min de 15 asignados.
+No hubo turno de preguntas, así que (c) no aplicó.}
+{Cumplieron 3 de 5 criterios.}
+
+\dimension{D6}{Fuentes}{4}
+{Las cifras de la comparación con SoundCloud tenían fuente.}
+{Respaldaron con fuentes los datos de su análisis.}
+
+\subsection{Nota sugerida}
+\begin{align*}
+  \text{Nota} &= \frac{10(3) + 20(4) + 15(3) + 20(4) + 25(3) + 10(4)}{4}\times 0{,}1
+               = \frac{30 + 80 + 45 + 80 + 75 + 40}{4}\times 0{,}1\\
+              &= \frac{350}{4}\times 0{,}1 = 87{,}5 \times 0{,}1 = 8{,}75 \approx \mathbf{8{,}8}
+\end{align*}
+
+\subsection{Retroalimentación}
+\textbf{Fortaleza.} La comparación con SoundCloud usa cifras con fuente y
+reconoce sus límites.
+
+\textbf{Mejora.} Conectar la demostración de réplicas con Docker al análisis
+de Spotify, mostrando cómo la falla de una réplica afecta la latencia o la
+disponibilidad.
+
+% =====================================================================
+\bigskip
+\section{Observaciones generales}
+% =====================================================================
+\begin{itemize}
+  \item Solo los grupos 3 y 4 hicieron demostraciones en vivo, y las dos
+        incluyeron un caso de fallo. Los grupos 1 y 2 usaron capturas o
+        diagramas.
+  \item Los cuatro grupos superaron el tiempo asignado de 15 min. El que menos
+        se pasó fue el Grupo 1 (18 min) y el que más, el Grupo 4 (44 min).
+  \item En ninguna exposición hubo preguntas.
+\end{itemize}
+
+% =====================================================================
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+% =====================================================================
+\begingroup
+\renewcommand{\section}[2]{}
+\begin{thebibliography}{9}
+\small
+\bibitem{fielding}
+R.~T. Fielding, ``Architectural styles and the design of network-based
+software architectures,'' Ph.D. dissertation, Univ. of California, Irvine,
+CA, USA, 2000, ch.~5, sec.~5.1.5. [Online]. Available:
+\url{https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm}
+
+\bibitem{grpcintro}
+gRPC Authors, ``Introduction to gRPC,'' grpc.io. [Online]. Available:
+\url{https://grpc.io/docs/what-is-grpc/introduction/}
+
+\bibitem{grpcconcepts}
+gRPC Authors, ``Core concepts, architecture and lifecycle,'' grpc.io.
+[Online]. Available: \url{https://grpc.io/docs/what-is-grpc/core-concepts/}
+
+\bibitem{grpcfaq}
+gRPC Authors, ``FAQ,'' grpc.io. [Online]. Available:
+\url{https://grpc.io/docs/what-is-grpc/faq/}
+
+\bibitem{rfc768}
+J.~Postel, ``User Datagram Protocol,'' IETF, RFC~768, Aug. 1980. [Online].
+Available: \url{https://www.rfc-editor.org/rfc/rfc768}
+
+\bibitem{rfc6455}
+I.~Fette and A.~Melnikov, ``The WebSocket Protocol,'' IETF, RFC~6455,
+Dec. 2011. [Online]. Available: \url{https://www.rfc-editor.org/rfc/rfc6455}
+
+\bibitem{rfc9293}
+W.~Eddy, Ed., ``Transmission Control Protocol (TCP),'' IETF, RFC~9293,
+Aug. 2022, sec.~2.2. [Online]. Available:
+\url{https://www.rfc-editor.org/rfc/rfc9293}
+\end{thebibliography}
+\endgroup
+
+% =====================================================================
+\clearpage
+\appendix
+\section{Anexo: fotografías de las hojas de campo}\label{sec:anexo}
+% =====================================================================
+Estas son las hojas de campo que llené durante las exposiciones. Los archivos
+están en \texttt{hojas\_campo/}.
+
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{equipo_01.jpg}
+  \captionof{figure}{Hoja de campo del Grupo 1 -- BMRZ (\texttt{equipo\_01.jpg}).}
+\end{center}
+\clearpage
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{equipo_02.jpg}
+  \captionof{figure}{Hoja de campo del Grupo 2 -- LPQZ (\texttt{equipo\_02.jpg}).}
+\end{center}
+\clearpage
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{equipo_03.jpg}
+  \captionof{figure}{Hoja de campo del Grupo 3 -- BCM (\texttt{equipo\_03.jpg}).}
+\end{center}
+\clearpage
+\begin{center}
+  \includegraphics[width=\linewidth,height=0.80\textheight,keepaspectratio]{equipo_04.jpg}
+  \captionof{figure}{Hoja de campo del Grupo 4 -- CMM (\texttt{equipo\_04.jpg}).}
+\end{center}
+
+\end{document}
